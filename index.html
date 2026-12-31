@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key Balance Checker - Bitcoin & EVM</title>
+<style>
+  :root { --bg:#0b0e14; --card:#151b26; --line:#26303f; --txt:#e8eef7; --mut:#8a97ab; --ok:#39d98a; --warn:#ffb020; --acc:#6ea8ff; --bad:#ff7a7a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, Segoe UI, Roboto, Arial, sans-serif; background:var(--bg); color:var(--txt); }
+  .wrap { max-width:900px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--mut); font-size:13px; margin-bottom:18px; line-height:1.5; }
+  .warn { background:#2a2110; border:1px solid #5a4717; color:#ffd27a; padding:10px 12px; border-radius:10px; font-size:13px; line-height:1.5; margin-bottom:16px; }
+  .warn ul { margin:6px 0 0; padding-left:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; }
+  label { display:block; font-size:12px; color:var(--mut); margin:10px 0 6px; text-transform:uppercase; letter-spacing:.06em; }
+  input { width:100%; background:#0e131c; color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:12px; font:14px/1.45 ui-monospace, Menlo, Consolas, monospace; outline:none; }
+  input:focus { border-color:var(--acc); }
+  button { background:var(--acc); color:#07111f; border:0; border-radius:10px; padding:12px 18px; font-weight:700; font-size:14px; cursor:pointer; margin-top:14px; }
+  button:disabled { opacity:.55; cursor:default; }
+  button.ghost { background:#223047; color:#cfe0fb; padding:8px 12px; margin-top:0; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .status { color:var(--mut); font-size:13px; margin-top:10px; }
+  .err { color:var(--bad); }
+  .ok { color:var(--ok); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+  td.addr, td.key { font-family:ui-monospace, Menlo, Consolas, monospace; word-break:break-all; font-size:12px; color:#cfe0fb; }
+  td.bal { font-family:ui-monospace, Menlo, Consolas, monospace; white-space:nowrap; }
+  td.bal small { display:block; color:var(--mut); font-size:11px; white-space:normal; }
+  .zero { color:var(--mut); }
+  .chain { font-weight:700; white-space:nowrap; }
+  a { color:var(--acc); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .copy { background:#223047; color:#cfe0fb; border:0; border-radius:7px; padding:4px 8px; font-size:11px; font-weight:600; margin-top:0; margin-left:6px; cursor:pointer; }
+  .group-title { font-size:12px; color:var(--mut); margin:0 0 6px; text-transform:uppercase; letter-spacing:.08em; }
+  .hint { color:var(--mut); font-size:12px; margin-top:8px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Key Balance Checker</h1>
+  <div class="sub">Ek private key generate karo ya apni daalo, aur ek jagah dekho: Bitcoin (legacy, SegWit, Taproot) aur EVM chains (Ethereum, BNB, Polygon, Arbitrum, Optimism, Base) ke address aur balance.</div>
+
+  <div class="warn">
+    <b>Security:</b> ye page sirf tumhare browser me chalta hai. Private key kahin save ya send nahi hota; key sirf is device par derive hoti hai, aur sirf public address public APIs / RPC nodes par bheje jaate hain. Phir bhi:
+    <ul>
+      <li>Generated key ko apne main wallet ke liye kabhi use na karo. Ye sirf test ke liye hai.</li>
+      <li>Apni real private key kisi bhi website me kabhi mat daalo.</li>
+      <li>Kisi ne bhi tumse private key maangi to wo scam hai.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <button id="gen">Generate random key</button>
+    </div>
+    <label for="keyin">Ya apni private key paste karo (hex ya decimal)</label>
+    <input id="keyin" type="text" placeholder="64-char hex (0x optional) ya decimal number" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="row">
+      <button id="use" class="ghost" style="margin-top:10px">Check this key</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div id="out"></div>
+  <div class="hint">Balance public APIs se aata hai (mempool.space aur public EVM RPC). Agar koi API fail ho to error dikhega, page dobara try kar sakte ho.</div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
