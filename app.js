@@ -1,4 +1,3 @@
-import { bigTo32 } from './libs.js';
 import { randomPrivateKey } from './key.js';
 import { run } from './ui.js';
 import { runSelfTests } from './selftest.js';
@@ -9,7 +8,7 @@ $('gen').addEventListener('click', () => {
   $('keyin').value = '';
   try {
     const k = randomPrivateKey();
-    run(bigTo32(k));
+    run(k.toString(16).padStart(64, '0'));
   } catch (e) {
     $('status').className = 'status err';
     $('status').textContent = 'Random key generate nahi hui: ' + (e.message || e);
